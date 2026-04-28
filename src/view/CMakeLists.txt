@@ -1,0 +1,1 @@
+add_library(view_lib STATIC thermal_view.cpp)
