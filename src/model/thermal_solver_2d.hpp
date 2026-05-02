@@ -4,6 +4,7 @@
 
 #include <vector>
 #include <memory>
+#include <fstream>
 
 #include "types.hpp"
 #include "math/cg_solver.hpp"

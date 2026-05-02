@@ -22,3 +22,5 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
     view_lib 
     model_lib
 )
+
+configure_file(plot_dynamics.gp ${CMAKE_BINARY_DIR}/plot_dynamics.gp COPYONLY)

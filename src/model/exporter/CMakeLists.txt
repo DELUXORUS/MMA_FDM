@@ -1,0 +1,1 @@
+add_library(exporter_lib STATIC plot_exporter.cpp)

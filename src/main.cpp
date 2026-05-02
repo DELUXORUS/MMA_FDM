@@ -9,9 +9,11 @@
 
 #include <iostream>
 #include <memory>
+#include <string>
 
 #include "controller/simulation_manager.hpp"
 #include "model/thermal_solver_2d.hpp"
+#include "model/exporter/plot_exporter.hpp"
 #include "view/thermal_view.hpp"
 
 
@@ -35,7 +37,10 @@ int main(int argc, char **argv)
     PropertiesPlate settings = {width, height, dx, dy, dt, direchlet_bound_cond};
     ThermalSolver2D* model = new ThermalSolver2D(settings);
     ThermalView* viewer = new ThermalView();
-    SimulationManager controller(model, viewer, model_time);
+
+    std::string file_name = "simulation_result.txt";
+    DataExporter* exporter = new PlotExporter(file_name);
+    SimulationManager controller(model, viewer, exporter, model_time);
 
     controller.simulate();
 }
