@@ -16,13 +16,8 @@ struct CsrMatrix
     void multiply(const std::vector<double>& x, std::vector<double>& res) const {
         for (int i = 0; i < rows_count; ++i) {
             double sum = 0.0;
-            // Используем .at() для проверки границ
-            int row_start = row_ptr.at(i);
-            int row_end   = row_ptr.at(i + 1); 
-
-            for (int k = row_start; k < row_end; ++k) {
-                int col_j = col_indices.at(k);
-                sum += values.at(k) * x.at(col_j);
+            for (int k = row_ptr[i]; k < row_ptr[i + 1]; ++k) {
+                sum += values[k] * x[col_indices[k]];
             }
             res[i] = sum;
         }

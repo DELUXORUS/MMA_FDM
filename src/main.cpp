@@ -20,8 +20,8 @@
 int main(int argc, char **argv)
 {
     // Длина и ширина пластины
-    int width = 3;
-    int height = 7;
+    int width = 5;
+    int height = 5;
 
     // Шаги
     double dx = 0.5; 
@@ -29,12 +29,15 @@ int main(int argc, char **argv)
     double dt = 0.1;
 
     // Время моделирования
-    double model_time = 15;
+    double model_time = 10;
 
     // Граничное условие Дирехле
-    double direchlet_bound_cond = 100;
+    double direchlet_bound_cond = 700;
 
-    PropertiesPlate settings = {width, height, dx, dy, dt, direchlet_bound_cond};
+    // Начальная температура
+    double init_temp = 20;
+
+    PropertiesPlate settings = {width, height, dx, dy, dt, direchlet_bound_cond, init_temp};
     ThermalSolver2D* model = new ThermalSolver2D(settings);
     ThermalView* viewer = new ThermalView();
 
